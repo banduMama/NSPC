@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bandu Mama Naisargik Sheti — Sustainable Agriculture</title>
+  <meta name="description" content="Bandu Mama Naisargik Sheti — Organic farm producing fresh vegetables, herbs and sustainable agricultural products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --accent:#2f9e44;
+      --dark:#0f1724;
+      --muted:#6b7280;
+    }
+    * {box-sizing:border-box}
+    html,body {
+      height:100%;margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+    body {
+      color:var(--dark);
+      background:linear-gradient(180deg,#fbfefb 0%, #f7fdf7 100%);
+    }
+    a {color:inherit;text-decoration:none}
+
+    /* Animations */
+    @keyframes fadeInUp {from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes slideDown {from{transform:translateY(-100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+    @keyframes bounce {0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+    /* Header */
+    header {
+      display:flex;justify-content:space-between;align-items:center;
+      padding:18px 28px;
+      background:rgba(0, 255, 0, 0.47);
+      backdrop-filter:blur(6px);
+      position:sticky;top:0;z-index:40;
+      border-bottom:1px solid #e6efe6;
+      animation:slideDown 0.8s ease-in-out;
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:8px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+    .logo img {width:100%;height:100%;object-fit:cover;transition:transform 0.3s}
+    .logo img:hover {transform:rotate(10deg) scale(1.1)}
+    nav a{margin-left:18px;color:var(--dark);font-weight:600;position:relative;transition:color 0.3s}
+    nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--accent);transition:width 0.3s}
+    nav a:hover{color:var(--accent)}
+    nav a:hover::after{width:100%}
+
+    /* Hero */
+    .hero{padding:64px 28px}
+    .hero-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 460px;gap:32px;align-items:center}
+    .eyebrow{color:var(--muted);font-weight:600}
+    h1{margin:8px 0;font-size:36px;line-height:1.2;animation:fadeInUp 1s ease}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 18px;border-radius:10px;border:0;font-weight:700;cursor:pointer;transition:all 0.3s ease}
+    .btn-primary{background:var(--accent);color:white;box-shadow:0 4px 12px rgba(0,0,0,0.15)}
+    .btn-primary:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 6px 16px rgba(0,0,0,0.25)}
+    .btn-outline{background:white;border:1px solid #d1e7d1}
+    .btn-outline:hover{background:#f0fdf0;transform:translateY(-2px)}
+    .card{background:white;border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(15,23,36,0.06);transition:transform 0.3s, box-shadow 0.3s}
+    .card:hover{transform:translateY(-6px) scale(1.02) rotateX(4deg) rotateY(-3deg);box-shadow:0 12px 25px rgba(15,23,36,0.15)}
+    .farm-photo{width:100%;height:auto;border-radius:12px;object-fit:cover;transition:transform 0.5s}
+    .farm-photo:hover{transform:scale(1.05)}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}
+    .feature{background:linear-gradient(180deg,#ffffff,#fbfff9);padding:16px;border-radius:10px;border:1px solid #f0f6f0;transition:transform 0.3s}
+    .feature:hover{transform:translateY(-6px) rotateX(8deg) rotateY(-5deg)}
+
+    /* Products */
+    /* .grid-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px} */
+    .grid-products{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  justify-content: center; /* centers the grid in the page */
+  align-items: start;
+  padding: 20px 0;
+}
+
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;border-radius:8px;display:block;transition:transform 0.4s, box-shadow 0.3s}
+    .gallery img:hover{transform:scale(1.08);box-shadow:0 8px 18px rgba(0,0,0,0.25)}
+
+    /* Contact */
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6efe6;margin-bottom:10px;transition:box-shadow 0.3s}
+    .contact-form input:focus,.contact-form textarea:focus{box-shadow:0 0 8px rgba(47,158,68,0.5);outline:none}
+
+    footer{padding:28px;background:#0f1724;color:white;margin-top:36px;animation:fadeInUp 1s ease}
+
+    /* Navigation Mobile */
+    .nav-toggle {display:none;font-size:26px;cursor:pointer;}
+    .nav-links {display:flex;}
+    @media (max-width: 768px) {
+      .nav-links {display:none;flex-direction:column;background:#fff;position:absolute;top:70px;right:28px;border-radius:8px;box-shadow:0 6px 20px rgba(15,23,36,0.1);padding:12px;gap:12px;}
+      .nav-links.show {display:flex;}
+      .nav-toggle {display:block;}
+      .hero-grid{grid-template-columns:1fr;}
+      .features{grid-template-columns:1fr 1fr;}
+      .gallery{grid-template-columns:1fr 1fr;}
+      .contact-section-grid{grid-template-columns:1fr!important;}
+    }
+    @media (max-width:520px){
+      h1{font-size:28px}
+      .features{grid-template-columns:1fr;}
+      .gallery{grid-template-columns:1fr;}
+      .hero{padding:32px 16px}
+    }
+
+    .card .btn {
+  width: 100%;  /* full width */
+  text-align: center;
+  margin-top: 12px; /* spacing from text */
+  padding: 12px 0;  /* vertical padding */
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+
+
+    /* WhatsApp Floating */
+    .whatsapp-float {
+      position:fixed;width:60px;height:60px;
+      bottom:20px;right:20px;z-index:100;
+      display:flex;justify-content:center;align-items:center;
+      background-color:#25D366;border-radius:50%;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3);
+      transition:transform 0.3s;
+      animation:bounce 2s infinite;
+    }
+    .whatsapp-float img {width:35px;height:35px}
+    .whatsapp-float:hover {transform:scale(1.2)}
+
+
+
+    #top {
+  scroll-margin-top: 100px; /* height of navbar */
+}
+#about {
+  scroll-margin-top: 80px; /* height of navbar */
+}
+#products {
+  scroll-margin-top: 80px; /* height of navbar */
+}
+#gallery {
+  scroll-margin-top: 80px; /* height of navbar */
+}
+#contact {
+  scroll-margin-top: 80px; /* height of navbar */
+}
+
+  </style>
+</head>
+</head>
+<body >
+  <header >
+    <div class="brand">
+      <div class="logo"><img src="websitephoto/companybandumamlogo.jpeg" alt="Logo"></div>
+      <div>
+        <div style="font-weight:700">Bandu Mama</div>
+        <div style="font-size:12px;color:var(--muted)">Naisargik Sheti</div>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-toggle" id="nav-toggle">&#9776;</div>
+      <div class="nav-links" id="nav-links">
+         <a href="#top">Home</a> <!-- Home button -->
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main  class="hero">
+    <!-- Hero Section -->
+    <section id="top" class="hero-grid">
+      <div>
+        <div class="eyebrow">Organic • Sustainable • Dehydrted Food • Organic Fertilizers & Bio-Liquid Pesticides </div>
+        <h1>Bandu Mama Naisargik Sheti & Organic Agriculture <br><span style="color:var(--accent)">Fresh from our fields to your table</span></h1>
+        <p class="lead">We practise natural, chemical-free farming, growing seasonal vegetables, Dehydrated Foods, herbs and millets. Supplying local markets and households with nutrient-rich produce.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Order Now</a>
+          <a class="btn btn-outline" href="#products">Our Products</a>
+        </div>
+
+        <div style="margin-top:22px" class="card">
+          <strong>Why choose us</strong>
+          <div class="features" style="margin-top:12px">
+            <div class="feature"><strong>Certified Organic</strong><div style="font-size:13px;color:var(--muted)">No synthetic pesticides or fertilizers</div></div>
+            <div class="feature"><strong>Sustainable Methods</strong><div style="font-size:13px;color:var(--muted)">Soil-first approach &amp; water conservation</div></div>
+            <div class="feature"><strong>Local Supply</strong><div style="font-size:13px;color:var(--muted)">Fresh deliveries to nearby towns</div></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card" aria-label="Farm snapshot">
+        <img class="farm-photo" src="websitephoto/company logo.jpeg" alt="fields and crops">
+        <div style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <div>
+              <div style="font-weight:700">Fresh Harvests</div>
+              <div style="font-size:13px;color:var(--muted)">Seasonal vegetables & herbs</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-weight:700">+91 9970223282, 9130901331</div>
+              <div style="font-size:12px;color:var(--muted)">Email: bandumamanspc2310@gmail.com</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Products -->
+    <section id="products" style="padding:40px 20px">
+  <h2 style="text-align:center;font-size:28px;margin-bottom:20px">Our Products</h2>
+  <div class="grid-products">
+    
+    <div class="grid-products">
+
+  <!-- Card 1: Grains -->
+  <div class="card">
+    <img src="websitephoto/gains pills.jpeg" alt="Grains, Pulses & thier flour" style="width:100%;border-radius:8px">
+    <h3>Grains, Pulses & thier flour</h3>
+    <p>Natural and organic Products.</p>
+    <a href="product.html?id=grains" class="btn btn-primary">ℹ️ View Info</a>
+  </div>
+
+  <!-- Card 2: Powders -->
+  <div class="card">
+    <img src="websitephoto/dehydrated products.jpeg" alt="Dehydrated Products" style="width:100%;border-radius:8px">
+    <h3>Dehydrated Products</h3>
+    <p>Freshness preserved in every bite.</p>
+    <a href="product.html?id=powers" class="btn btn-primary">ℹ️ View Info</a>
+  </div>
+
+  <!-- Card 3: Vermicompost -->
+  <div class="card">
+    <img src="websitephoto/green vegetables.jpeg" alt="Organic Fruits" style="width:100%;border-radius:8px">
+    <h3>Organic Fruits & vegetables</h3>
+    <p>Pure fruits from farm to table.</p>
+    <a href="product.html?id=vermicompost" class="btn btn-primary">ℹ️ View Info</a>
+  </div>
+
+  <!-- Card 4: Fertilizers -->
+  <div class="card">
+    <img src="websitephoto/organic fertilizer.jpeg" alt="Organic Fertilizers" style="width:100%;border-radius:8px">
+    <h3>Organic Fertilizers <span style="color: red; font-size: x-small;">Coming soon...</span> </h3>
+    <p>Boosts plant growth naturally.</p>
+    <a href="product.html?id=fertilizers" class="btn btn-primary">ℹ️ View Info</a>
+  </div>
+
+</div>
+
+
+  </div>
+</section>
+
+
+    <!-- Gallery -->
+    <section id="gallery" style="max-width:1200px;margin:0 auto;padding:14px 28px">
+      <h2>Gallery</h2>
+      <div class="gallery" style="margin-top:10px">
+        <img src="websitephoto/Screenshot 2025-09-21 164449.png" alt="field">
+        <img src="websitephoto/Screenshot 2025-09-21 164340.png" alt="vegetables">
+        <img src="websitephoto/Screenshot 2025-09-21 164325.png" alt="herbs">
+      </div>
+    </section>
+
+    <!-- About -->
+   <section id="about" style="max-width:1200px;margin:0 auto;padding:14px 28px">
+  <h2>About Us</h2>
+   
+  <p style="color:var(--muted);font-size:16px;line-height:1.6;">
+    Bandu Mama Naisargik Sheti is a family-run organic farming initiative committed to producing safe, nutritious, and chemical-free food. 
+    With years of experience in natural farming, we follow traditional wisdom along with modern sustainable methods. 
+    Our vision is to promote healthy living while protecting the environment for future generations.
+  </p>
+
+   <ul style="color:var(--muted)">
+        <li> <b> Established: 2024</b></li>
+        <li><b>Location:C/O.H.NO.117 WARUDI TQ.BADNAPUR DIST.JALNA Georai(Bazar) Badnapur Jalna MH 431202 IN</b></li>
+        <li><b>Delivery:All in India deliveries & Exports Services</b></li>
+      </ul>
+
+  <h3 style="margin-top:16px;color:var(--accent)">Our Mission</h3>
+  <p style="color:var(--muted);line-height:1.6;">
+    To provide fresh fruits, vegetables, grains, and Dehydrated Foods directly from our fields to your table, 
+    while restoring soil fertility, conserving water, and reducing the carbon footprint.
+  </p>
+
+  <h3 style="margin-top:16px;color:var(--accent)">What Makes Us Different?</h3>
+  <ul style="color:var(--muted);line-height:1.8;">
+    <li>100% Organic and chemical-free farming practices</li>
+    <li>Eco-friendly fertilizers, bio-pesticides, and growth promoters</li>
+    <li>Direct farm-to-home supply chain with no middlemen</li>
+    <li>Focus on biodiversity and regenerative farming techniques</li>
+    <li>Supporting local farmers and rural communities</li>
+  </ul>
+
+  <h3 style="margin-top:16px;color:var(--accent)">Our Vision</h3>
+  <p style="color:var(--muted);line-height:1.6;">
+    To inspire more people to adopt natural farming, contribute to sustainable agriculture, 
+    and create a healthier society through awareness, education, and direct farm products.
+  </p>
+</section>
+
+
+    <!-- Contact -->
+    <section id="contact" style="max-width:1200px;margin:0 auto;padding:14px 28px 80px">
+      <h2>Contact & Order</h2>
+      <div class="contact-section-grid" style="display:grid;grid-template-columns:1fr 420px;gap:18px">
+        <div class="card contact-form">
+          <p style="color:var(--muted)">Send us a message or place an order. <br>This form is static — please email or call for faster response.</p>
+           <form id="contactForm">
+          <input type="text" id="name" placeholder="Your name" />
+          <input type="email" id="email" placeholder="Your email" />
+          <input type="text" id="phone" placeholder="Phone (optional)" />
+          <textarea id="message" rows="4" placeholder="Message / Order details"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            </form>
+            <a class="btn btn-outline" href="mailto:bandumamanspc2310@gmail.com">Email Us</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Get in touch</h3>
+          <p style="margin:6px 0;color:var(--muted)"><strong>Phone:</strong> +91 9970223282</p>
+          <p style="margin:6px 0;color:var(--muted)"><strong>Email:</strong> bandumamanspc2310@gmail.com</p>
+          <p style="margin:6px 0;color:var(--muted)"><strong>Address:</strong> C/O.H.NO.117 WARUDI TQ.BADNAPUR DIST.JALNA Georai(Bazar) Badnapur Jalna MH 431202 IN</p>
+          <div style="margin-top:12px">
+            <strong>Subscribe</strong>
+            <p style="color:var(--muted);font-size:13px">Get weekly availability & offers</p>
+            <form onsubmit="event.preventDefault();alert('Thank You for Subscribing 👍')">
+              <input type="email" placeholder="Email address" required />
+              <div style="margin-top:8px"><button class="btn btn-primary">Subscribe</button></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <!-- Footer -->
+<footer>
+  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    
+    <!-- Left Side -->
+    <div>
+      <div style="font-weight:700">Bandu Mama Naisargik Sheti</div>
+      <div style="font-size:13px;color:#cbd5db;margin-top:6px">
+        Cultivating health, soil & community.
+      </div>
+    </div>
+    
+    <!-- Right Side -->
+    <div style="text-align:right; color:#cbd5db; font-size:13px">
+      <div>© <span id="year"></span> Bandu Mama Naisargik Sheti</div>
+      <div>All Rights Reserved.</div>
+      <div>Designed & Developed by <a href="https://yourwebsite.com" target="_blank" style="color:#fff;">SSRB</a></div>
+      <div><a href="privacy.html" style="color:#cbd5db; text-decoration:none;">Privacy Policy</a> | 
+           <a href="terms.html" style="color:#cbd5db; text-decoration:none;">Terms of Use</a></div>
+    </div>
+    
+  </div>
+</footer>
+
+
+  <script>
+
+
+
+
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        e.preventDefault();
+        const t=document.querySelector(a.getAttribute('href'));
+        if(t) t.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    });
+    const navToggle=document.getElementById('nav-toggle');
+    const navLinks=document.getElementById('nav-links');
+    navToggle.addEventListener('click',()=>{navLinks.classList.toggle('show')});
+
+
+    document.querySelectorAll(".view-info").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const product = {
+        name: btn.getAttribute("data-name"),
+        image: btn.getAttribute("data-image"),
+        weight: btn.getAttribute("data-weight"),
+        description: btn.getAttribute("data-description")
+      };
+
+      localStorage.setItem("productInfo", JSON.stringify(product));
+      window.location.href = "product-info.html"; // redirect to info page
+    });
+  });
+
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault(); // Prevent form submission
+
+  // Get user input
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  const message = document.getElementById('message').value;
+
+  // Construct WhatsApp message
+  let waMessage = `Hello Bandu Mama,%0A%0A`; // line breaks: %0A
+  waMessage += `Name: ${name}%0A`;
+  waMessage += `Email: ${email}%0A`;
+  if(phone) waMessage += `Phone: ${phone}%0A`;
+  waMessage += `Message: ${message}`;
+
+  // WhatsApp URL with your number (replace with your WhatsApp number)
+  const waURL = `https://wa.me/919130521331?text=${waMessage}`;
+
+  // Open WhatsApp chat in new tab
+  window.open(waURL, '_blank');
+});
+
+
+
+  </script>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/919130521331?text=Hello%20Bandu%20Mama,%20I%20want%20to%20place%20an%20order!" 
+     class="whatsapp-float" target="_blank" rel="noopener">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+  </a>
+</body>
+</html>
